@@ -46,3 +46,15 @@ Copied from the author's checkout of `avalyset/khepri` (branch `v2-dev-dk-fi`, H
 - The scripts that produced `validation/`.
 
 Both live outside this repository. `build.py` does not import them.
+
+## Rebuild check (2026-09-30)
+
+Fresh `git clone --branch fix/reproducible-build` into an empty temporary directory, run
+with `HOME` set to an empty directory (so no path in the author's home can be reached),
+`KHEPRI_PREP=/Volumes/Vault/khepri-data/flowtracing/prep/2025`, Python 3.14.7, numpy 2.4.2,
+pandas 3.0.2, entsoe-py 0.8.0. Result: exit 0, 3.2 s, peak RSS 734 MB.
+
+All 14 files `build.py` writes are **byte-identical** to the published v2.0.1 data
+(sha256 equal to `SHA256SUMS` at tag `v2.0.1`): `data/annual_2025.csv`,
+`data/factor_sets.json` and the 12 files in `data/hourly/`. The vendored v1.4
+`factors.py` therefore reproduces what the working-tree `factors.py` produced.
