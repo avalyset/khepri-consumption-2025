@@ -15,7 +15,8 @@ as in v1.
 A direct-emissions variant (ADR-0016) exists but is still Proposed and is NOT part of
 v2.0.0. Its builder is kept out of the release in `utkast/build_with_direct_variant.py`.
 
-Run:  python3 build.py
+Run:  KHEPRI_PREP=/path/to/prep/2025 python3 build.py
+      (prepared inputs: gen/gen_<ZONE>.csv and flows_hourly.csv; see README "Reproduce")
 """
 import json
 import os
@@ -24,9 +25,12 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.expanduser("~/khepri-data/flowtracing"))
-sys.path.insert(0, os.path.expanduser("~/khepri/v2"))
-sys.path.insert(0, os.path.expanduser("~/khepri/src"))
+# Every module this build imports is vendored in ./vendor (provenance: VENDOR.md).
+# Nothing is read from outside the repository except the prepared ENTSO-E inputs,
+# which are not redistributed; point KHEPRI_PREP at them.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
+import kryssjekk_tracing                                        # noqa: E402
+kryssjekk_tracing.PREP = os.environ.get("KHEPRI_PREP", kryssjekk_tracing.PREP)
 from kryssjekk_tracing import bygg_input                       # noqa: E402
 from khepri.factors import FACTORS as V1_FACTORS               # noqa: E402
 from khepri.factors import EXCLUDED_NO_VERIFIED_FACTOR as V1_EXCL  # noqa: E402

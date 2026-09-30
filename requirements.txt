@@ -1,0 +1,5 @@
+# Versions used to build v2.0.0/v2.0.1 and to verify the rebuild on fix/reproducible-build.
+# Python 3.14.
+numpy==2.4.2
+pandas==3.0.2
+entsoe-py==0.8.0   # only for the EIC area mapping in vendor/regiondef.py

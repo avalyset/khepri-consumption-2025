@@ -88,19 +88,32 @@ tracing, so the network stays physically consistent regardless of factor set.
 60 minutes, the A03 step-curve semantics) and averaged to UTC hours; an hour with a gap
 is `NaN`, not interpolated. ENTSO-E A03 curve expansion is already applied at parse time
 by `entsoe-py` 0.8.0 (`series_parsers.py:109-114`); what remains are missing periods,
-which are real holes and are logged.
+which are real holes and are logged. **In the tracing itself such an hour enters as 0**:
+`bygg_input` reads generation and flows with `np.nan_to_num`, so a missing hour for a
+production type or a border contributes nothing, and no hour is dropped.
 
 ### Factor set
 
-**Exactly Khepri v1's published table and exclusion rules** — IPCC AR5 Annex III
-Table A.III.2 lifecycle medians, ADR-0001 and ADR-0002. A type with no factor there is
-excluded from numerator *and* denominator, as in v1, so the two layers are directly
-comparable for the same zone.
+**Exactly Khepri v1's published factor table and exclusion list** — IPCC AR5 Annex III
+Table A.III.2 lifecycle medians, ADR-0001, as released in Khepri v1.4
+(`src/khepri/factors.py` at tag `v1.4`, commit `a208747`, vendored in
+`vendor/khepri/factors.py`). A type with no factor there is excluded from numerator
+*and* denominator, as in v1, so the factor bases of the two layers are the same.
+
+**ADR-0002 is not applied here.** v1's missing-data rule drops an interval when a
+*material* type is `NaN` and sets `NaN` to 0 only for *negligible* types. This layer has
+no materiality threshold and drops no hour: every `NaN` in generation or flows enters the
+tracing as 0 (see *Resolution* above). For NO2, NO3 and NO5 in 2025, where v1 drops
+12.3 %, 6.2 % and 6.4 % of intervals for `NaN` in Hydro Pumped Storage, the two layers
+therefore do not rest on the same intervals.
 
 Categories deliberately **excluded** from the primary figures, with the excluded share
 reported per zone in `data/annual_2025.csv`: `Waste`, `Other`, `Other renewable`,
-`Fossil Peat`, and every fossil type without an AR5 row. Three of these were examined
-in detail and left out on purpose:
+`Fossil Peat`, `Fossil Brown coal/Lignite`, `Fossil Oil shale` and `Fossil Coal-derived
+gas`. **`Fossil Oil` is not excluded**, although AR5 has no oil row: it carries v1's
+flagged approximation of 650 gCO2eq/kWh, as in v1, and reaches the nine primary zones
+only through imports. Three of the excluded categories were examined in detail and left
+out on purpose:
 
 - **Peat.** Fingrid confirmed in writing (ENTSO-E case #9470141, 13 September 2026) that
   *"all generation is allocated to the 'Fossil peat' category if the plant is classified
@@ -152,8 +165,25 @@ data/annual_2025.csv          annual figures per zone: consumption-weighted and
                               time-averaged CI, excluded share, CFE statistics
 data/factor_sets.json         the factor set and its status
 validation/                   v1 reproduction, cross-checks, Google multi-region test
-build.py                      rebuilds everything
+build.py                      rebuilds data/ (not validation/; see Reproduce)
+vendor/                       every module build.py imports, with provenance (VENDOR.md)
+docs/decisions/               ADR-0010, ADR-0015, ADR-0016 (see VENDOR.md)
+requirements.txt              pinned Python dependencies
 ```
+
+## Reproduce
+
+```
+pip install -r requirements.txt
+KHEPRI_PREP=/path/to/prep/2025 python3 build.py
+```
+
+`build.py` imports only from `vendor/`. It reads one thing from outside the repository:
+the prepared ENTSO-E inputs (`gen/gen_<ZONE>.csv` for generation per zone and
+`flows_hourly.csv` for A11 physical flows, hourly UTC). These are derived from ENTSO-E
+Transparency Platform data, which its terms do not allow us to redistribute. They are
+therefore not included. The script that prepared them from the raw A75/A11 extracts, and
+the scripts that produced `validation/`, are not part of this repository.
 
 **Carbon-free** counts hydro, wind, solar and nuclear. **Pumped-storage discharge is
 reported separately and not counted**: it is energy generated earlier somewhere else,
