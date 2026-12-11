@@ -28,8 +28,7 @@ keywords:
   - carbon-aware computing
 license: CC-BY-4.0
 license-url: "https://creativecommons.org/licenses/by/4.0/"
-# v2.0.2: placeholder until Zenodo assigns the version DOI on deposit.
-doi: "10.5281/zenodo.XXXXXXXX"
+doi: "10.5281/zenodo.25093166"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.22893246"

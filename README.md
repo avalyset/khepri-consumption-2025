@@ -2,7 +2,7 @@
 
 <!-- DOI badge for v2.0.2: add once the Zenodo record exists. -->
 
-**v2.0.2 — DOI: 10.5281/zenodo.XXXXXXXX (placeholder, assigned on deposit)**
+**v2.0.2 — DOI: [10.5281/zenodo.25093166](https://doi.org/10.5281/zenodo.25093166)**
 (concept DOI [10.5281/zenodo.21042581](https://doi.org/10.5281/zenodo.21042581), which
 always resolves to the latest version). v2.0.2 changes only code and documentation:
 `build.py` now runs from a clean checkout, with the tracing code it imports vendored in
@@ -319,7 +319,7 @@ decomposes by zone mix. Underlying files: `validation/ggc_comparison_2025.csv`,
 
 ## Versions
 
-- **v2.0.2** — DOI 10.5281/zenodo.XXXXXXXX (placeholder). Code only; the data are
+- **v2.0.2** — [10.5281/zenodo.25093166](https://doi.org/10.5281/zenodo.25093166). Code only; the data are
   unchanged. `build.py` imports from `vendor/` instead of the author's home directory
   (provenance in `VENDOR.md`), `requirements.txt` pins the versions used, and the README
   is corrected on oil and NaN handling. The 14 files `build.py` writes are byte-identical
