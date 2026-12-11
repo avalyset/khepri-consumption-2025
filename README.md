@@ -1,12 +1,14 @@
 # Khepri — consumption-based hourly carbon intensity for the Nordic bidding zones, 2025
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22893246.svg)](https://doi.org/10.5281/zenodo.22893246)
+<!-- DOI badge for v2.0.2: add once the Zenodo record exists. -->
 
-**v2.0.1 — archived at [10.5281/zenodo.22893246](https://doi.org/10.5281/zenodo.22893246)**
+**v2.0.2 — DOI: 10.5281/zenodo.XXXXXXXX (placeholder, assigned on deposit)**
 (concept DOI [10.5281/zenodo.21042581](https://doi.org/10.5281/zenodo.21042581), which
-always resolves to the latest version). v2.0.1 adds Green Grid Compass as related work,
-with a comparison and a factor diagnostic; **the data are unchanged from
-[v2.0.0](https://doi.org/10.5281/zenodo.22892503)**.
+always resolves to the latest version). v2.0.2 changes only code and documentation:
+`build.py` now runs from a clean checkout, with the tracing code it imports vendored in
+`vendor/` (see `VENDOR.md`). **The data are unchanged from
+[v2.0.1](https://doi.org/10.5281/zenodo.22893246) and
+[v2.0.0](https://doi.org/10.5281/zenodo.22892503)**; see [Versions](#versions).
 
 Hourly **consumption-based** (import-adjusted) carbon intensity for the nine Nordic
 bidding zones Khepri publishes production-based figures for — **NO1–NO5, SE1–SE4** —
@@ -314,6 +316,19 @@ decomposes by zone mix. Underlying files: `validation/ggc_comparison_2025.csv`,
 - **The excluded categories.** Between 0.4 % and 6.5 % of the lifecycle denominator per
   zone has no verified factor. The figure is only interpretable together with the excluded
   share, which is why it is in every output file.
+
+## Versions
+
+- **v2.0.2** — DOI 10.5281/zenodo.XXXXXXXX (placeholder). Code only; the data are
+  unchanged. `build.py` imports from `vendor/` instead of the author's home directory
+  (provenance in `VENDOR.md`), `requirements.txt` pins the versions used, and the README
+  is corrected on oil and NaN handling. The 14 files `build.py` writes are byte-identical
+  to v2.0.1.
+- **v2.0.1** — [10.5281/zenodo.22893246](https://doi.org/10.5281/zenodo.22893246).
+  Green Grid Compass added as related work, with a comparison and a factor diagnostic;
+  data unchanged from v2.0.0.
+- **v2.0.0** — [10.5281/zenodo.22892503](https://doi.org/10.5281/zenodo.22892503).
+  First release.
 
 ## Licence
 
