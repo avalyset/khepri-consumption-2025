@@ -3,8 +3,8 @@ title: "Khepri — consumption-based hourly carbon intensity for the Nordic bidd
 message: "Cite this dataset and read the excluded-share caveats in README.md."
 type: dataset
 authors:
-  - family-names: "Nicolaysen"
-    given-names: "Eirik Botten"
+  - family-names: "Botten Nicolaysen"
+    given-names: "Eirik"
     orcid: "https://orcid.org/0009-0001-9188-6788"
     affiliation: "EcoDeco AS"
 abstract: >-
@@ -39,7 +39,7 @@ identifiers:
     description: "v2.0.0"
 version: "v2.0.2"
 repository-code: "https://github.com/avalyset/khepri-consumption-2025"
-date-released: 2026-09-22
+date-released: 2026-12-11
 references:
   - type: article
     authors: [{family-names: "Tranberg", given-names: "Bo"}, {family-names: "Corradi", given-names: "Olivier"}, {family-names: "Lajoie", given-names: "Bruno"}, {family-names: "Gibon", given-names: "Thomas"}, {family-names: "Staffell", given-names: "Iain"}, {family-names: "Andresen", given-names: "Gorm Bruun"}]
@@ -49,8 +49,8 @@ references:
     year: 2019
     doi: "10.1016/j.esr.2019.100367"
   - type: article
-    authors: [{family-names: "Clauß", given-names: "John"}]
-    title: "Predictive rule-based control to activate the energy flexibility of Norwegian residential buildings"
+    authors: [{family-names: "Clauß", given-names: "John"}, {family-names: "Stinner", given-names: "Sebastian"}, {family-names: "Solli", given-names: "Christian"}, {family-names: "Lindberg", given-names: "Karen Byskov"}, {family-names: "Madsen", given-names: "Henrik"}, {family-names: "Georges", given-names: "Laurent"}]
+    title: "Evaluation method for the hourly average CO2eq. intensity of the electricity mix and its application to the demand response of residential heating"
     journal: "Energies"
     volume: 12
     year: 2019
