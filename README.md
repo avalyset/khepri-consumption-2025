@@ -21,6 +21,10 @@ This is the consumption layer that Khepri v1
 production-based and unchanged; this adds the import-adjusted layer on top of the same
 factor base.
 
+## Citation
+
+Botten Nicolaysen, E. An open, reproducible per-bidding-zone carbon intensity dataset for Nordic power systems. Environmental Data Science 6 (2027), e1. https://doi.org/10.1017/eds.2026.10079
+
 ## Headline figures, 2025 (gCO2eq/kWh, consumption-weighted)
 
 | Zone | Production (v1, published) | Consumption | Carbon-free share |
