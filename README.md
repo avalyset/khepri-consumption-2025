@@ -3,8 +3,8 @@
 <!-- DOI badge for v2.0.2: add once the Zenodo record exists. -->
 
 **v2.0.2 — DOI: [10.5281/zenodo.25093166](https://doi.org/10.5281/zenodo.25093166)**
-(concept DOI [10.5281/zenodo.21042581](https://doi.org/10.5281/zenodo.21042581), which
-always resolves to the latest version). v2.0.2 changes only code and documentation:
+(cite this layer by its version DOI; see [Versions](#versions)). v2.0.2 changes only
+code and documentation:
 `build.py` now runs from a clean checkout, with the tracing code it imports vendored in
 `vendor/` (see `VENDOR.md`). **The data are unchanged from
 [v2.0.1](https://doi.org/10.5281/zenodo.22893246) and
@@ -322,6 +322,8 @@ decomposes by zone mix. Underlying files: `validation/ggc_comparison_2025.csv`,
   share, which is why it is in every output file.
 
 ## Versions
+
+The next release is published on Zenodo as a new upload with its own concept DOI, not as a "New version" under 10.5281/zenodo.21042581, which is Khepri's concept DOI and resolves to the production-based dataset; v2.0.0–v2.0.2 sit under it and are cited by their version DOIs.
 
 - **v2.0.2** — [10.5281/zenodo.25093166](https://doi.org/10.5281/zenodo.25093166). Code only; the data are
   unchanged. `build.py` imports from `vendor/` instead of the author's home directory
