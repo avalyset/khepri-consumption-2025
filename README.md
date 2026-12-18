@@ -325,6 +325,8 @@ decomposes by zone mix. Underlying files: `validation/ggc_comparison_2025.csv`,
 
 The next release is published on Zenodo as a new upload with its own concept DOI, not as a "New version" under 10.5281/zenodo.21042581, which is Khepri's concept DOI and resolves to the production-based dataset; v2.0.0–v2.0.2 sit under it and are cited by their version DOIs.
 
+SHA256SUMS covers the data files; README.md and CITATION.cff are maintained after release and are not checksummed. Release v2.0.2 keeps its own SHA256SUMS at the tag.
+
 - **v2.0.2** — [10.5281/zenodo.25093166](https://doi.org/10.5281/zenodo.25093166). Code only; the data are
   unchanged. `build.py` imports from `vendor/` instead of the author's home directory
   (provenance in `VENDOR.md`), `requirements.txt` pins the versions used, and the README
