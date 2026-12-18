@@ -54,3 +54,15 @@ references:
     volume: 12
     year: 2019
     doi: "10.3390/en12071345"
+preferred-citation:
+  type: article
+  title: "An open, reproducible per-bidding-zone carbon intensity dataset for Nordic power systems"
+  authors:
+    - family-names: "Botten Nicolaysen"
+      given-names: "Eirik"
+      orcid: "https://orcid.org/0009-0001-9188-6788"
+      affiliation: "EcoDeco AS"
+  journal: "Environmental Data Science"
+  volume: 6
+  year: 2027
+  doi: "10.1017/eds.2026.10079"
