@@ -254,8 +254,9 @@ production and consumption on both an operational and a lifecycle basis.
 
 **Three method differences, as GGC states them:**
 
-1. **Scaling.** GGC scales ENTSO-E generation to Eurostat annual statistics. This dataset
-   uses ENTSO-E as reported.
+1. **Scaling.** GGC scales ENTSO-E generation to Eurostat annual statistics for the
+   Germany-Luxembourg zone only (report, p. 5 and section 2.2.2). For the Nordic zones both
+   GGC and this dataset use ENTSO-E without scaling.
 2. **CHP.** GGC allocates combined heat and power by the efficiency method (ISO 14067),
    using the European Commission's harmonised reference efficiencies (their Annex B,
    2024 update). This dataset takes A75 as reported, with no CHP allocation.
@@ -297,8 +298,9 @@ Danish and Finnish zones. There the candidate is the categories this dataset **e
 (3.6 % of SE3, 6.6 % of SE4, 8.2 % of DK2): closing those residuals would require a
 factor of roughly 220–700 gCO2eq/kWh on the excluded share, which is what assigning a
 real thermal value to `B20 Other` and `Waste` would look like. **No residual is within
-5 %.** The Eurostat scaling and the CHP allocation are equally plausible contributors and
-are **not testable** from the published report.
+5 %.** The CHP allocation is a plausible contributor and is **not testable** from the
+published report. GGC's Eurostat scaling covers Germany-Luxembourg only, so it can reach
+these zones only through imports.
 
 **No claim is made about which figure is correct.** The two are built on the same
 physical data with different, openly stated conventions, and they disagree in a way that
