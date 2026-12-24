@@ -42,8 +42,7 @@ Botten Nicolaysen, E. An open, reproducible per-bidding-zone carbon intensity da
 | *DK1 (control)* | *88.55* | *83.14* | *80.62 %* |
 | *DK2 (control)* | *157.41* | *102.28* | *71.45 %* |
 
-A direct-emissions variant is under development (ADR-0016, still `Proposed`) and does
-**not** form part of v2.0.0.
+A direct-emissions variant (ADR-0016, `Proposed`) is **not** part of v2.0.0.
 
 ### What imports do
 
